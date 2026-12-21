@@ -515,6 +515,14 @@ internal final class CandidateItemView: NSView {
                 )
             )
         }
+        // Core Text draws lone CJK punctuation at half width, so center it within the full width
+        // measured with kerning off.
+        if candidate.displayString.count == 1 {
+            let fullWidth = candidate.displayString.size(
+                withAttributes: [.font: metrics.candidateFont, .kern: 0]).width
+            let width = metrics.width(of: candidate.displayString, font: metrics.candidateFont)
+            x += max(0, (fullWidth - width) / 2)
+        }
         drawText(
             candidate.displayString,
             font: metrics.candidateFont,
